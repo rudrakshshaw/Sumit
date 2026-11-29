@@ -1,0 +1,6 @@
+{
+  "name": "Sumit Stores",
+  "description": "Wholesale grocery business management app for Sumit Stores featuring billing, customer-specific pricing, account ledgers, inventory, payment tracking, and PDF invoices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

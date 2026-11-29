@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized business owner profile for Sumit Stores.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "email": { "type": "string", "description": "Google account email" },
+        "displayName": { "type": "string", "description": "Owner display name" },
+        "role": { "type": "string", "enum": ["OWNER"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Store profile, UPI QR configuration, invoice numbering, and stock policy.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" },
+        "upiId": { "type": "string" },
+        "accountHolderName": { "type": "string" },
+        "qrImageUri": { "type": "string" },
+        "includeQrOnInvoice": { "type": "boolean" },
+        "stockDeductionPolicy": { "type": "string", "enum": ["ON_SAVE", "ON_FULFILMENT"] },
+        "invoicePrefix": { "type": "string" },
+        "nextInvoiceSeq": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "tagline", "phone", "address", "upiId", "accountHolderName", "includeQrOnInvoice", "stockDeductionPolicy", "invoicePrefix", "nextInvoiceSeq", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Wholesale grocery product category.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Retailer or wholesale buyer account managed solely by the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerCode": { "type": "string" },
+        "name": { "type": "string" },
+        "shopName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "openingBalance": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "totalPurchases": { "type": "number" },
+        "totalPayments": { "type": "number" },
+        "totalCredits": { "type": "number" },
+        "outstandingBalance": { "type": "number" },
+        "lastPaymentDateMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerCode", "name", "shopName", "mobile", "address", "openingBalance", "creditLimit", "totalPurchases", "totalPayments", "totalCredits", "outstandingBalance", "lastPaymentDateMillis", "archived", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Wholesale grocery inventory item with purchase cost and default selling price.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "purchaseCost": { "type": "number" },
+        "defaultSellingPrice": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "minStockAlert": { "type": "number" },
+        "minOrderQuantity": { "type": "number" },
+        "imageUri": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "brand", "category", "unit", "purchaseCost", "defaultSellingPrice", "currentStock", "minStockAlert", "minOrderQuantity", "archived", "createdAt", "updatedAt"]
+    },
+    "CustomerPrice": {
+      "title": "CustomerPrice",
+      "description": "Customer-specific wholesale pricing, discount, and bulk quantity tier.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "customPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "bulkMinQty": { "type": "number" },
+        "bulkPrice": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "productId", "customPrice", "discountPercent", "bulkMinQty", "bulkPrice", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Wholesale bill with frozen historical line-item prices, fulfilment, and payment state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "invoiceDateMillis": { "type": "integer" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "shopName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryCharges": { "type": "number" },
+        "otherCharges": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "previousOutstanding": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "closingOutstanding": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PARTIALLY_PAID", "UNPAID", "OVERDUE", "CANCELLED"] },
+        "fulfilmentType": { "type": "string", "enum": ["DELIVERY", "PICKUP"] },
+        "fulfilmentStatus": { "type": "string", "enum": ["PENDING", "DISPATCHED", "READY_FOR_PICKUP", "DELIVERED", "PICKED_UP", "CANCELLED"] },
+        "deliveryAddress": { "type": "string" },
+        "fulfilmentDateMillis": { "type": "integer" },
+        "fulfilmentNotes": { "type": "string" },
+        "stockDeducted": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "invoiceNumber", "invoiceDateMillis", "customerId", "customerName", "shopName", "customerMobile", "customerAddress", "items", "subtotal", "discountAmount", "deliveryCharges", "otherCharges", "grandTotal", "totalCost", "previousOutstanding", "amountPaid", "balanceDue", "closingOutstanding", "paymentStatus", "fulfilmentType", "fulfilmentStatus", "deliveryAddress", "fulfilmentDateMillis", "stockDeducted", "version", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Verified manual payment received from a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CASH", "BANK_TRANSFER", "OTHER"] },
+        "transactionId": { "type": "string" },
+        "paymentDateMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "customerName", "invoiceId", "invoiceNumber", "amount", "paymentMethod", "paymentDateMillis", "idempotencyKey", "createdAt", "updatedAt"]
+    },
+    "CustomerLedgerEntry": {
+      "title": "CustomerLedgerEntry",
+      "description": "Immutable financial ledger entry for a customer account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["OPENING_BALANCE", "INVOICE", "PAYMENT", "CREDIT_ADJUSTMENT", "BILL_EDIT", "BILL_CANCEL"] },
+        "referenceId": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "debitAmount": { "type": "number" },
+        "creditAmount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "entryDateMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "customerName", "entryType", "referenceId", "referenceNumber", "debitAmount", "creditAmount", "balanceAfter", "entryDateMillis", "createdAt", "updatedAt"]
+    },
+    "InventoryTransaction": {
+      "title": "InventoryTransaction",
+      "description": "Stock movement audit record for products.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "transactionType": { "type": "string", "enum": ["PURCHASE", "SALE_DEDUCTION", "ADJUSTMENT", "CANCEL_RESTORE", "BILL_EDIT_ADJUST"] },
+        "quantityDelta": { "type": "number" },
+        "stockAfter": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "referenceId": { "type": "string" },
+        "notes": { "type": "string" },
+        "transactionDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "transactionType", "quantityDelta", "stockAfter", "unitCost", "referenceId", "transactionDateMillis", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable correction and operational audit trail.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "action": { "type": "string" },
+        "summary": { "type": "string" },
+        "previousSnapshot": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "entityType", "entityId", "action", "summary", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admin_users/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized business owner profile."
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Owner store settings, invoice counter, and UPI QR configuration."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Wholesale customers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Wholesale grocery inventory items."
+    },
+    "/customer_prices/{priceId}": {
+      "schema": { "$ref": "#/entities/CustomerPrice" },
+      "description": "Customer-wise custom pricing and bulk quantity tiers."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Wholesale bills and invoices."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Manual verified customer payments."
+    },
+    "/customer_ledgers/{ledgerId}": {
+      "schema": { "$ref": "#/entities/CustomerLedgerEntry" },
+      "description": "Append-only customer financial ledger entries."
+    },
+    "/inventory_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/InventoryTransaction" },
+      "description": "Append-only product stock movement records."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail for financial and bill edits."
+    }
+  }
+}
